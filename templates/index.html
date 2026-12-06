@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>CRUD MySQL - Stream XOR</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+<main class="container">
+  <header>
+    <h1>CRUD MySQL dengan Stream XOR</h1>
+    <p>Data nama, email, dan nomor telepon disimpan dalam bentuk ciphertext.</p>
+  </header>
+
+  {% with messages = get_flashed_messages(with_categories=true) %}
+    {% for category, message in messages %}
+      <div class="message {{ category }}">{{ message }}</div>
+    {% endfor %}
+  {% endwith %}
+
+  <section class="panel">
+    <h2>Tambah Data (Create)</h2>
+    <form action="{{ url_for('create') }}" method="post" class="form-grid">
+      <input name="name" placeholder="Nama lengkap" required>
+      <input name="email" type="email" placeholder="Alamat email" required>
+      <input name="phone" placeholder="Nomor telepon" required>
+      <button type="submit">Simpan</button>
+    </form>
+  </section>
+
+  <section class="panel">
+    <h2>Daftar Kontak (Read)</h2>
+    {% if records %}
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th>ID</th><th>Nama</th><th>Email</th><th>Telepon</th><th>Aksi</th></tr></thead>
+        <tbody>
+        {% for item in records %}
+          <tr>
+            <td>{{ item.id }}</td>
+            <td colspan="3">
+              <form action="{{ url_for('update', record_id=item.id) }}" method="post" class="edit-form">
+                <input name="name" value="{{ item.name }}" required aria-label="Nama">
+                <input name="email" type="email" value="{{ item.email }}" required aria-label="Email">
+                <input name="phone" value="{{ item.phone }}" required aria-label="Telepon">
+                <button type="submit" class="secondary">Update</button>
+              </form>
+            </td>
+            <td>
+              <form action="{{ url_for('delete', record_id=item.id) }}" method="post"
+                    onsubmit="return confirm('Hapus data ini?')">
+                <button type="submit" class="danger">Delete</button>
+              </form>
+            </td>
+          </tr>
+        {% endfor %}
+        </tbody>
+      </table>
+    </div>
+    {% else %}
+      <p>Belum ada data. Tambahkan kontak melalui formulir di atas.</p>
+    {% endif %}
+  </section>
+  <footer>Proyek simulasi akademik — Stream XOR</footer>
+</main>
+</body>
+</html>
