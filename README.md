@@ -33,10 +33,11 @@ crud_stream_xor/
 └── static/
     └── style.css
 └── screenshot/
+    ├── hapus_data.jpg
     ├── tambah_data.jpg
-    ├── tampil_ciphertext1.jpg
-    ├── update_data.jpg
-    └── hapus_data.jpg
+    ├── tampil_chipertext1.jpg
+    └── update_data.jpg
+
 ```
 
 ## 4. Persiapan database
