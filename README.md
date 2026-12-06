@@ -23,11 +23,12 @@ Karena XOR merupakan operasi invers dirinya sendiri, XOR dua kali dengan keystre
 ```text
 crud_stream_xor/
 ├── app.py
-├── schema.sql
 ├── requirements.txt
 ├── .env.example
 ├── .gitignore
 ├── README.md
+├── database/
+│   └── crud_stream_xor_dump.sql
 ├── templates/
 │   └── index.html
 └── static/
@@ -44,7 +45,7 @@ crud_stream_xor/
 Jalankan MySQL, lalu import file SQL:
 
 ```bash
-mysql -u root -p < schema.sql
+mysql -u root -p < crud_stream_xor_dump.sql
 ```
 
 Jika memakai user database selain `root`, buat database user dan berikan hak akses yang sesuai.
