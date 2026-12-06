@@ -85,3 +85,5 @@ py app.py
 2. **Read:** data tampil kembali setelah aplikasi mengambil ciphertext dari MySQL dan mendekripsinya.
 3. **Update:** ubah nilai pada kolom di tabel, lalu klik Update. Nilai baru dienkripsi dengan nonce baru.
 4. **Delete:** klik Delete dan konfirmasi penghapusan.
+
+Pada halaman aplikasi, klik tombol **Lihat Ciphertext** pada baris kontak untuk menampilkan nilai `nonce`, `ciphertext`, dan `HMAC tag` dari masing-masing kolom nama, email, dan telepon dalam format hexadecimal (HEX). Tombol **Sembunyikan Ciphertext** akan menutup kembali detail tersebut.
