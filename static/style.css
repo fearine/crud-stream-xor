@@ -23,3 +23,17 @@ footer { text-align: center; padding: 20px; }
 @media (max-width: 760px) {
   .form-grid, .edit-form { grid-template-columns: 1fr; }
 }
+
+.actions-cell { min-width: 150px; }
+.actions-cell form { margin-bottom: 7px; }
+button.cipher-toggle { background: #475569; width: 100%; }
+.cipher-row td { background: #f8fafc; }
+.cipher-panel { padding: 12px 4px; }
+.cipher-panel h3 { margin: 0 0 4px; }
+.cipher-note { color: #64748b; margin: 0 0 14px; font-size: 13px; }
+.cipher-field { border: 1px solid #e2e8f0; border-radius: 8px; padding: 12px; margin: 10px 0; background: white; }
+.cipher-field h4 { margin: 0 0 8px; }
+.cipher-field dl { margin: 0; }
+.cipher-field dt { font-weight: bold; font-size: 13px; margin-top: 8px; }
+.cipher-field dd { margin: 3px 0 0; overflow-wrap: anywhere; }
+.cipher-field code { font-size: 12px; color: #334155; }

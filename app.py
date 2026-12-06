@@ -80,11 +80,29 @@ def get_db():
 def row_to_dict(row):
     # row: id, name_nonce, name_cipher, name_tag, email_nonce, email_cipher,
     # email_tag, phone_nonce, phone_cipher, phone_tag
+    # Nilai kriptografi disiapkan dalam format HEX agar mudah dibaca di halaman web.
     return {
         "id": row[0],
         "name": decrypt_text(row[1], row[2], row[3]),
         "email": decrypt_text(row[4], row[5], row[6]),
         "phone": decrypt_text(row[7], row[8], row[9]),
+        "crypto": {
+            "name": {
+                "nonce": row[1].hex().upper(),
+                "ciphertext": row[2].hex().upper(),
+                "tag": row[3].hex().upper(),
+            },
+            "email": {
+                "nonce": row[4].hex().upper(),
+                "ciphertext": row[5].hex().upper(),
+                "tag": row[6].hex().upper(),
+            },
+            "phone": {
+                "nonce": row[7].hex().upper(),
+                "ciphertext": row[8].hex().upper(),
+                "tag": row[9].hex().upper(),
+            },
+        },
     }
 
 

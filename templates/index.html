@@ -47,11 +47,36 @@
                 <button type="submit" class="secondary">Update</button>
               </form>
             </td>
-            <td>
+            <td class="actions-cell">
               <form action="{{ url_for('delete', record_id=item.id) }}" method="post"
                     onsubmit="return confirm('Hapus data ini?')">
                 <button type="submit" class="danger">Delete</button>
               </form>
+              <button type="button" class="cipher-toggle"
+                      data-target="cipher-{{ item.id }}" aria-expanded="false">
+                Lihat Ciphertext
+              </button>
+            </td>
+          </tr>
+          <tr id="cipher-{{ item.id }}" class="cipher-row" hidden>
+            <td colspan="5">
+              <div class="cipher-panel">
+                <h3>Detail Kriptografi — Data ID {{ item.id }}</h3>
+                <p class="cipher-note">Semua nilai ditampilkan dalam format hexadecimal (HEX).</p>
+                {% for field, label in [('name', 'Nama'), ('email', 'Email'), ('phone', 'Telepon')] %}
+                  <section class="cipher-field">
+                    <h4>{{ label }}</h4>
+                    <dl>
+                      <dt>Nonce</dt>
+                      <dd><code>{{ item.crypto[field].nonce }}</code></dd>
+                      <dt>Ciphertext</dt>
+                      <dd><code>{{ item.crypto[field].ciphertext }}</code></dd>
+                      <dt>HMAC Tag</dt>
+                      <dd><code>{{ item.crypto[field].tag }}</code></dd>
+                    </dl>
+                  </section>
+                {% endfor %}
+              </div>
             </td>
           </tr>
         {% endfor %}
@@ -62,7 +87,18 @@
       <p>Belum ada data. Tambahkan kontak melalui formulir di atas.</p>
     {% endif %}
   </section>
-  <footer>Proyek simulasi akademik — Stream XOR</footer>
+  <footer>CRUD Stream XOR</footer>
 </main>
+<script>
+  document.querySelectorAll('.cipher-toggle').forEach((button) => {
+    button.addEventListener('click', () => {
+      const panel = document.getElementById(button.dataset.target);
+      const shouldShow = panel.hidden;
+      panel.hidden = !shouldShow;
+      button.textContent = shouldShow ? 'Sembunyikan Ciphertext' : 'Lihat Ciphertext';
+      button.setAttribute('aria-expanded', String(shouldShow));
+    });
+  });
+</script>
 </body>
 </html>
