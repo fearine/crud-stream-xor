@@ -34,7 +34,7 @@ crud_stream_xor/
     └── style.css
 └── screenshot/
     ├── tambah_data.jpg
-    ├── tampil_ciphertext.jpg
+    ├── tampil_ciphertext1.jpg
     ├── update_data.jpg
     └── hapus_data.jpg
 ```
@@ -89,7 +89,7 @@ py app.py
 1. **Create:** isi nama, email, dan nomor telepon lalu klik Simpan.
 ![CREATE](screenshot/tambah_data.jpg)
 2. **Read:** data tampil kembali setelah aplikasi mengambil ciphertext dari MySQL dan mendekripsinya.
-![Tampilan ciphertext](screenshot/tampil_ciphertext.jpg)
+![Lihat ciphertext](screenshot/tampil_ciphertext1.jpg)
 3. **Update:** ubah nilai pada kolom di tabel, lalu klik Update. Nilai baru dienkripsi dengan nonce baru.
 ![UPDATE](screenshot/update_data.jpg)
 4. **Delete:** klik Delete dan konfirmasi penghapusan.
