@@ -19,8 +19,6 @@ Dekripsi menggunakan operasi yang sama:
 
 Karena XOR merupakan operasi invers dirinya sendiri, XOR dua kali dengan keystream yang sama akan mengembalikan plaintext. Nonce acak 16 byte dibuat baru untuk setiap nilai yang dienkripsi. Tag HMAC-SHA256 juga disimpan untuk memeriksa integritas ciphertext sebelum dekripsi.
 
-**Catatan akademik/keamanan:** implementasi ini dibuat untuk demonstrasi konsep Stream XOR, bukan pengganti algoritma kriptografi teruji untuk produksi. Jangan gunakan rancangan kriptografi buatan sendiri untuk melindungi data penting. Untuk aplikasi nyata, gunakan library/algoritma AEAD yang teruji seperti AES-GCM atau ChaCha20-Poly1305. Jangan pernah menggunakan ulang nonce dengan key yang sama pada stream cipher.
-
 ## 3. Struktur proyek
 ```text
 crud_stream_xor/
@@ -87,36 +85,3 @@ py app.py
 2. **Read:** data tampil kembali setelah aplikasi mengambil ciphertext dari MySQL dan mendekripsinya.
 3. **Update:** ubah nilai pada kolom di tabel, lalu klik Update. Nilai baru dienkripsi dengan nonce baru.
 4. **Delete:** klik Delete dan konfirmasi penghapusan.
-
-## 7. Membuktikan data tersimpan terenkripsi
-Jalankan query berikut di MySQL:
-```sql
-USE crud_stream_xor;
-SELECT id, HEX(name_nonce), HEX(name_cipher), HEX(name_tag)
-FROM contacts;
-```
-Kolom `name_cipher` akan terlihat sebagai byte ciphertext, bukan teks nama asli. Aplikasi hanya menampilkan plaintext setelah tag valid dan proses dekripsi berhasil.
-
-## 8. Membuat dump database
-File `schema.sql` adalah dump struktur tabel untuk instalasi awal. Untuk membuat dump database beserta data yang sudah tersimpan:
-```bash
-mysqldump -u root -p crud_stream_xor > crud_stream_xor_dump.sql
-```
-Dump berisi ciphertext. Simpan backup key `XOR_KEY` secara aman dan terpisah. Jika key hilang, data tidak dapat didekripsi; jika key bocor, pihak lain dapat membaca data.
-
-## 9. Mengunggah ke GitHub / GitLab
-Buat repository kosong, lalu dari direktori proyek jalankan:
-```bash
-git init
-git add .
-git commit -m "Initial CRUD Stream XOR application"
-git branch -M main
-git remote add origin https://github.com/USERNAME/crud-stream-xor.git
-git push -u origin main
-```
-Ganti URL remote sesuai repository GitHub/GitLab Anda. Jangan pernah mengunggah `.env`, password database, atau key asli. `.gitignore` sudah mengecualikan `.env`.
-
-## 10. Batasan
-- Ini simulasi pembelajaran, belum dilengkapi autentikasi pengguna, CSRF protection, rate limiting, dan deployment production.
-- Jangan mengubah atau menghilangkan key setelah data tersimpan. Semua data lama membutuhkan key yang sama untuk didekripsi.
-- Backup database dan backup key harus dikelola secara terpisah.
