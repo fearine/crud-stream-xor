@@ -89,7 +89,7 @@ py app.py
 1. **Create:** isi nama, email, dan nomor telepon lalu klik Simpan.
 ![CREATE](screenshot/tambah_data.jpg)
 2. **Read:** data tampil kembali setelah aplikasi mengambil ciphertext dari MySQL dan mendekripsinya.
-![Ciphertext](screenshot/tampil_ciphertext1.jpg)
+![Ciphertext](./screenshot/tampil_ciphertext1.jpg)
 3. **Update:** ubah nilai pada kolom di tabel, lalu klik Update. Nilai baru dienkripsi dengan nonce baru.
 ![UPDATE](screenshot/update_data.jpg)
 4. **Delete:** klik Delete dan konfirmasi penghapusan.
